@@ -1,0 +1,83 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-03-01T08:37:36.318Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 6,
+    "implemented": 0,
+    "items": [
+      {
+        "id": "REQ-10",
+        "summary": "Update frontend/src/hooks/useQueries.ts to define React Query hooks that call the backend actor: (1) useMembersQuery() — calls actor.getMembers() and returns the member array; (2) useTeamsQuery() — calls actor.getTeams() and returns the team array; (3) useLoginMutation() — calls actor.login(username, password) and returns the result variant. These hooks must use the useActor hook from useActor.ts to obtain the actor instance.",
+        "status": "missing",
+        "plannedFiles": [
+          "frontend/src/hooks/useQueries.ts"
+        ],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-11",
+        "summary": "Update frontend/src/pages/LoginPage.tsx to replace the hardcoded credential validation with a call to useLoginMutation(). On mutation success (ok variant), store the returned username in sessionStorage under key 'username' and navigate to /dashboard. On failure (err variant), display the error message with the existing red glow styling. The rest of the login page UI must remain unchanged.",
+        "status": "missing",
+        "plannedFiles": [
+          "frontend/src/pages/LoginPage.tsx"
+        ],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-12",
+        "summary": "Update frontend/src/pages/DashboardPage.tsx to replace the locally imported member data from frontend/src/data/members.ts with data fetched via useMembersQuery(). Show a loading state while data is being fetched. Stat card counts (Total, Active, Offline, Not Started) and the member mini-card grid must all be computed from the backend-sourced member array. All existing UI (greeting, stat cards, member grid, offline banner) must remain visually unchanged.",
+        "status": "missing",
+        "plannedFiles": [
+          "frontend/src/pages/DashboardPage.tsx"
+        ],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-13",
+        "summary": "Update frontend/src/pages/TeamsPage.tsx to replace locally imported team and member data with data fetched via useTeamsQuery() and useMembersQuery(). The charts, search, Git button toggle states, team cards (TeamCard component), and member modal (MemberModal component) must all continue to work using the backend-sourced data. All existing UI and interaction patterns must remain visually and functionally unchanged.",
+        "status": "missing",
+        "plannedFiles": [
+          "frontend/src/pages/TeamsPage.tsx"
+        ],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-14",
+        "summary": "Update frontend/src/pages/EvaluationPage.tsx to replace locally imported team and member data with data fetched via useTeamsQuery() and useMembersQuery(). The three evaluation tabs (Eval1 team checkboxes, Eval2 individual checkboxes, Eval3 summary), search filtering, live counters, and sessionStorage persistence of selections must all continue to function using backend-sourced data. All existing UI and interaction patterns must remain visually and functionally unchanged.",
+        "status": "missing",
+        "plannedFiles": [
+          "frontend/src/pages/EvaluationPage.tsx"
+        ],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-9",
+        "summary": "Implement a Motoko backend actor in backend/main.mo that stores and serves the 50-member dataset. The actor must expose the following query/update functions: (1) getMembers() → returns an array of all 50 members, each with fields: id (Text), name (Text), role (Text), status (Text), avatarInitial (Text); (2) getTeams() → returns an array of 13 teams, each with a teamId (Text), teamName (Text), and an array of 4 member records (last team may have fewer); (3) login(username: Text, password: Text) → returns a variant { ok: Text; err: Text } where ok carries the username on success, and err carries an error message on failure. Hardcoded valid credentials: SAUVIK_DEB/sauvik@ceo, POOJA_S/pooja@bde, THIPSHIGA_S/thipshi@coo, PRAJWAL_N/prajwal@ca. Member and team data must be deterministically seeded (same order every call), matching the 50-member / 13-team structure already defined in frontend/src/data/members.ts.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/main.mo",
+    "build-request.json",
+    "build-template/README.md",
+    "caffeine.lock.json",
+    "feature_evidence.json",
+    "frontend-implementation-plan.json",
+    "frontend/src/backend.d.ts",
+    "frontend/src/backend.ts",
+    "frontend/src/declarations/backend.did.d.ts",
+    "frontend/src/declarations/backend.did.js",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 5,
+  "summary": "Multi-page responsive Admin Portal (HTML + CSS + Bootstrap 5 + Vanilla JS, no backend). Navigation: index.html → login.html → dashboard.html → teams.html → evaluation.html. Dark glassmorphism theme (#0B132B bg, #00F5D4 cyan accent). Dummy data for 50 members stored in JS. Backend integration requested to stitch with existing frontend (Draft Version 1).",
+  "architectural_notes": [
+    "No backend — all data in JS dummy dataset (50 members, teams of 4)",
+    "Auth via sessionStorage; credentials hardcoded in auth.js",
+    "Chart.js used for donut + bar charts on teams.html",
+    "CSS split: main.css (global), teams.css, evaluation.css",
+    "Backend to be added: REST API (Node.js/Express) stitched to Draft V1 frontend; frontend HTML/CSS/JS must remain unchanged"
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "index.html: Landing page with typewriter animation, particle background, auto-redirect to login after ~3s",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "login.html: Liquid glass login card, 4 hardcoded credentials, sessionStorage save, redirect to dashboard on success, red glow on invalid",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "dashboard.html: HELLO {USERNAME} heading, 3 glass stat cards, 50-member mini card list with status dots, offline detection banner",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "teams.html: Donut + bar Chart.js analytics, Teams/Individual toggle+search, team boxes with member sections and Git button states, Bootstrap modal popup, individual grouped view",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "evaluation.html: 3-tab evaluation system — Eval1 team checkboxes, Eval2 individual checkboxes, Eval3 summary cards; selections saved in sessionStorage",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Global: shared navbar (Dashboard/Teams/Evaluation + username avatar), glassmorphism + neon glow CSS, smooth fade transitions, mobile responsive Bootstrap grid",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "JS files: auth.js, dashboard.js, teams.js, evaluation.js, utils.js with 50-member dummy dataset and team shuffle logic",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Create a shared dummy data module (frontend/public/js/utils.js) that exports an array of exactly 50 members, each with: name, ID (e.g. MEM001–MEM050), role (randomly assigned from Frontend/Backend/AI-ML/UI-UX/Fullstack/AI-DS), status (randomly assigned from Active/Offline/Not Started), and avatar initial (first letter of name). Include a function that shuffles the 50 members and groups them into teams of 4 (12 teams of 4, with 2 leftover members placed in a 13th partial team). Store team data as a named export.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Create frontend/public/css/main.css defining the global theme: background color #0B132B, primary accent #00F5D4, secondary text #EAEAEA. Include glassmorphism card styles (backdrop-filter blur, semi-transparent background, border with cyan tint), neon glow button styles (box-shadow with cyan), neon focus glow on inputs, smooth fade-in/fade-out transition utility classes, a subtle animated particle/starfield background effect using CSS keyframes or a lightweight canvas approach in utils.js, and responsive Bootstrap grid overrides. All pages except index.html share a consistent dark navbar styled with this theme.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Create frontend/public/index.html as the landing page. Display centered text 'ADMIN PORTAL' with a typewriter animation (characters appear one by one). After approximately 3 seconds (typewriter completes), fade out the text and auto-redirect to login.html. Apply the dark space background with subtle particles. No navbar on this page.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-11",
+      "summary": "Create frontend/public/login.html with a centered liquid glass card containing a Username field, a Password field, and a neon glow Login button. On focus, inputs emit cyan glow. Validate credentials against a hardcoded JS object in auth.js with these entries: SAUVIK_DEB/sauvik@ceo, POOJA_S/pooja@bde, THIPSHIGA_S/thipshi@coo, PRAJWAL_N/prajwal@ca. On invalid credentials, show a red glow error message below the form. On success, save the username to sessionStorage (key: 'username') and redirect to dashboard.html.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-12",
+      "summary": "Create frontend/public/dashboard.html. Include the shared navbar (links: Dashboard → dashboard.html, Teams → teams.html, Evaluation → evaluation.html; right-side avatar showing first letter of sessionStorage username). Main content: heading 'HELLO {USERNAME}' using the stored username. Three glassmorphism stat cards: Total Registrations (50), Active (count of Active members), Offline (count of Offline members). Below, render horizontal mini cards for all 50 members showing avatar initial, name, ID, and a colored status dot (green=Active, yellow=Offline, red=Not Started). If navigator.onLine is false, show a centered overlay/banner reading 'OOPS! NO INTERNET CONNECTION'.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-13",
+      "summary": "Create frontend/public/teams.html and frontend/public/css/teams.css. Include the shared navbar. Top section: a Teams/Individual toggle button group and a search bar (searches team name in Teams mode, member name in Individual mode). Analytics section split into two halves: LEFT — a Chart.js donut chart showing user status distribution (Active/Offline/Not Started counts); RIGHT — a Chart.js bar graph showing how many members have clicked the Git button (dummy initial data, updates live as Git buttons are toggled). Teams view: render each team as a horizontal glassmorphism box divided into 5 columns — columns 1–4 each show a member's avatar, status dot above avatar, name, ID, and role; column 5 shows a Git button with three toggle states (default=light grey, clicked once=cyan #00F5D4, clicked again=green). Clicking a team box (not the Git button) opens a Bootstrap modal showing all 4 members' details: name, ID, role, status, dummy email, dummy joined date. Individual view: vertical layout listing members grouped by team with the same member detail fields. Search filters update the displayed list in real time.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-14",
+      "summary": "Create frontend/public/evaluation.html and frontend/public/css/evaluation.css. Include the shared navbar. Top center: three styled buttons — EVALUATION 1, EVALUATION 2, EVALUATION 3 — that switch between the three sections with fade animation. Evaluation 1 (Team Selection): render the Teams layout (same horizontal team boxes as teams.html) with a checkbox near each team; display a live counter 'Selected Teams: X' at the top; include a search bar to filter by team name; save selected team IDs to sessionStorage (key: 'selectedTeams') on every change. Evaluation 2 (Individual Selection): render the Individual layout (all 50 members) with a checkbox per member; display 'Selected Individuals: X' live counter; include a search bar to filter by member name; save selected member IDs to sessionStorage (key: 'selectedIndividuals'). Evaluation 3 (Summary): two glassmorphism cards side by side — Card 1 shows only selected teams (read from sessionStorage 'selectedTeams') with search; Card 2 shows only selected individuals (read from sessionStorage 'selectedIndividuals') with search.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-15",
+      "summary": "Apply the deep midnight blue (#0B132B) + electric cyan (#00F5D4) glassmorphism neon theme consistently across all pages. Use a cohesive typographic style (e.g., monospace or futuristic sans-serif for headings, clean sans-serif for body text). Ensure all interactive elements (buttons, cards, inputs) have consistent neon hover/focus glow effects, and all page-level transitions use smooth fade animations. The visual style should feel like a futuristic command-center dashboard.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-16",
+      "summary": "Generate a backend (Node.js/Express or similar) and stitch it with the existing Draft Version 1 frontend — including auth endpoints, member data API, team data API, and session management — without changing the frontend.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-17",
+      "summary": "Implement a Motoko backend actor in backend/main.mo that stores and serves the 50-member dataset. The actor must expose the following query/update functions: (1) getMembers() → returns an array of all 50 members, each with fields: id (Text), name (Text), role (Text), status (Text), avatarInitial (Text); (2) getTeams() → returns an array of 13 teams, each with a teamId (Text), teamName (Text), and an array of 4 member records (last team may have fewer); (3) login(username: Text, password: Text) → returns a variant { ok: Text; err: Text } where ok carries the username on success, and err carries an error message on failure. Hardcoded valid credentials: SAUVIK_DEB/sauvik@ceo, POOJA_S/pooja@bde, THIPSHIGA_S/thipshi@coo, PRAJWAL_N/prajwal@ca. Member and team data must be deterministically seeded (same order every call), matching the 50-member / 13-team structure already defined in frontend/src/data/members.ts.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-18",
+      "summary": "Update frontend/src/hooks/useQueries.ts to define React Query hooks that call the backend actor: (1) useMembersQuery() — calls actor.getMembers() and returns the member array; (2) useTeamsQuery() — calls actor.getTeams() and returns the team array; (3) useLoginMutation() — calls actor.login(username, password) and returns the result variant. These hooks must use the useActor hook from useActor.ts to obtain the actor instance.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-19",
+      "summary": "Update frontend/src/pages/LoginPage.tsx to replace the hardcoded credential validation with a call to useLoginMutation(). On mutation success (ok variant), store the returned username in sessionStorage under key 'username' and navigate to /dashboard. On failure (err variant), display the error message with the existing red glow styling. The rest of the login page UI must remain unchanged.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-20",
+      "summary": "Update frontend/src/pages/DashboardPage.tsx to replace the locally imported member data from frontend/src/data/members.ts with data fetched via useMembersQuery(). Show a loading state while data is being fetched. Stat card counts (Total, Active, Offline, Not Started) and the member mini-card grid must all be computed from the backend-sourced member array. All existing UI (greeting, stat cards, member grid, offline banner) must remain visually unchanged.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-21",
+      "summary": "Update frontend/src/pages/TeamsPage.tsx to replace locally imported team and member data with data fetched via useTeamsQuery() and useMembersQuery(). The charts, search, Git button toggle states, team cards (TeamCard component), and member modal (MemberModal component) must all continue to work using the backend-sourced data. All existing UI and interaction patterns must remain visually and functionally unchanged.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-22",
+      "summary": "Update frontend/src/pages/EvaluationPage.tsx to replace locally imported team and member data with data fetched via useTeamsQuery() and useMembersQuery(). The three evaluation tabs (Eval1 team checkboxes, Eval2 individual checkboxes, Eval3 summary), search filtering, live counters, and sessionStorage persistence of selections must all continue to function using backend-sourced data. All existing UI and interaction patterns must remain visually and functionally unchanged.",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Admin Portal",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

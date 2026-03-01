@@ -1,0 +1,16 @@
+{
+  "frontend/src/data/members.ts": "Shared dummy data module exporting 50 deterministically-generated MEMBERS with name/id/role/status/email/joinedDate, TEAMS array (13 teams of 4 via seeded shuffle), credential store, and helper functions.",
+  "frontend/src/components/Navbar.tsx": "Sticky glassmorphism navbar with brand logo, Dashboard/Teams/Evaluation links, username avatar from sessionStorage, logout button, and responsive hamburger menu.",
+  "frontend/src/components/ParticleBackground.tsx": "Canvas-based animated starfield/particle effect component used on landing and login pages, with pulsing cyan particles.",
+  "frontend/src/components/MemberModal.tsx": "Full-screen overlay modal showing all member details (name, ID, role, status, email, joined date) for a clicked team.",
+  "frontend/src/components/TeamCard.tsx": "Horizontal glassmorphism team card with 4 member columns (avatar, status dot, name, ID, role) and a Git button column with 3 toggle states (grey/cyan/green).",
+  "frontend/src/pages/LandingPage.tsx": "Landing page with typewriter animation for \"ADMIN PORTAL\", particle background, fade-out, and auto-redirect to /login after ~3.5 seconds.",
+  "frontend/src/pages/LoginPage.tsx": "Login page with liquid glass card, username/password fields with cyan focus glow, credential validation against hardcoded data, red error on failure, sessionStorage save and redirect on success.",
+  "frontend/src/pages/DashboardPage.tsx": "Dashboard with personalized greeting, 4 stat cards (total/active/offline/not-started), 50-member mini card grid with status dots, and offline detection banner.",
+  "frontend/src/pages/TeamsPage.tsx": "Teams page with Teams/Individual toggle, search, recharts donut+bar analytics, team cards with Git button state cycling, member detail modal, and individual grouped view.",
+  "frontend/src/pages/EvaluationPage.tsx": "Evaluation page with 3 fade-animated tabs: team checkbox selection (Eval1), individual checkbox selection (Eval2), and summary cards for selected teams/individuals (Eval3), all persisted in sessionStorage.",
+  "frontend/src/App.tsx": "TanStack Router setup with 5 routes (/, /login, /dashboard, /teams, /evaluation) with auth guards redirecting unauthenticated users to /login.",
+  "frontend/src/index.css": "Complete global stylesheet with Orbitron+Inter fonts, CSS variables for the #0B132B/#00F5D4 glassmorphism neon theme, all component styles (navbar, cards, modals, forms, charts, evaluation), animations, and responsive breakpoints.",
+  "frontend/tailwind.config.js": "Extended Tailwind config with Orbitron/Inter font families, cyan/void color tokens, neon box-shadow utilities, and standard shadcn token mappings.",
+  "frontend/src/hooks/useQueries.ts": "Empty placeholder file satisfying project structure requirements; no backend queries needed for this all-local app."
+}

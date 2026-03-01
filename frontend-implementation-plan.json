@@ -1,0 +1,91 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Frontend Integration with Motoko Backend for Admin Portal",
+  "requirements": [
+    {
+      "id": "REQ-10",
+      "summary": "Add React Query hooks for backend actor queries and mutations",
+      "acceptanceCriteria": [
+        "useMembersQuery() fetches from the backend actor and exposes data, isLoading, and isError.",
+        "useTeamsQuery() fetches from the backend actor and exposes data, isLoading, and isError.",
+        "useLoginMutation() calls actor.login and returns success/error from the backend variant."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useQueries.ts",
+          "operation": "modify",
+          "description": "Replace the placeholder content with three React Query hooks: useMembersQuery() that calls actor.getMembers() and returns the member array with loading and error states; useTeamsQuery() that calls actor.getTeams() and returns the team array with loading and error states; useLoginMutation() that calls actor.login(username, password) and returns the LoginResult variant. All hooks must use the useActor hook from useActor.ts to obtain the actor instance. Return typed data matching the backend interface: Member[] for useMembersQuery, Team[] for useTeamsQuery, and LoginResult for useLoginMutation."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Replace hardcoded login validation with backend mutation call",
+      "acceptanceCriteria": [
+        "Submitting valid credentials calls the backend login function and redirects to /dashboard.",
+        "Submitting invalid credentials shows a red glow error message returned from the backend.",
+        "Username is stored in sessionStorage on successful login."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/LoginPage.tsx",
+          "operation": "modify",
+          "description": "Replace the hardcoded validateCredentials function and credential validation logic with a call to useLoginMutation() from useQueries.ts. On form submission, call the login mutation with username and password. On mutation success (ok variant), store the returned username value in sessionStorage under key 'username' and navigate to /dashboard. On failure (err variant), display the error message using the existing error state and red glow styling. Preserve all existing UI elements, glassmorphism card styling, and the ParticleBackground component."
+        }
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "summary": "Replace local member data with backend-sourced data on dashboard",
+      "acceptanceCriteria": [
+        "Dashboard fetches members from the backend actor via useMembersQuery().",
+        "Stat counts reflect the backend data.",
+        "A loading indicator is shown while data loads.",
+        "The existing UI layout and styling are preserved."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/DashboardPage.tsx",
+          "operation": "modify",
+          "description": "Remove the local import of members from frontend/src/data/members.ts and replace it with a call to useMembersQuery() from useQueries.ts. Use the data, isLoading, and isError states from the query hook. Display a loading indicator (styled consistently with the existing glassmorphism theme) while isLoading is true. Compute all stat card counts (Total, Active, Offline, Not Started) from the backend-sourced member array. Render the member mini-card grid using the backend data. Preserve all existing UI elements: personalized greeting, four stat cards, member grid with status dots, and offline detection banner. Maintain the existing glassmorphism styling and layout."
+        }
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "summary": "Replace local team and member data with backend-sourced data on teams page",
+      "acceptanceCriteria": [
+        "Teams page fetches team and member data from the backend actor.",
+        "Donut and bar charts render using backend-sourced member status counts.",
+        "TeamCard and MemberModal display backend-sourced data.",
+        "Search, Git button toggling, and modal opening all function correctly with live data."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/TeamsPage.tsx",
+          "operation": "modify",
+          "description": "Remove local imports of teams and members from frontend/src/data/members.ts and replace them with calls to useTeamsQuery() and useMembersQuery() from useQueries.ts. Use the data, isLoading, and isError states from both query hooks. Display loading indicators while data is being fetched. Compute member status counts for the donut and bar charts from the backend-sourced member array. Pass backend-sourced team data to the TeamCard component and backend-sourced member data to the MemberModal component. Preserve all existing UI elements and interactions: search filtering, Git button state cycling, team card grid, recharts donut/bar charts, and member detail modal. Maintain the existing glassmorphism styling and layout."
+        }
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "summary": "Replace local team and member data with backend-sourced data on evaluation page",
+      "acceptanceCriteria": [
+        "Evaluation page fetches teams and members from the backend actor.",
+        "Eval1, Eval2, and Eval3 tabs render and function correctly with backend-sourced data.",
+        "Selected team IDs are persisted to sessionStorage under 'selectedTeams'.",
+        "Selected member IDs are persisted to sessionStorage under 'selectedIndividuals'.",
+        "Search and live counters work correctly."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/EvaluationPage.tsx",
+          "operation": "modify",
+          "description": "Remove local imports of teams and members from frontend/src/data/members.ts and replace them with calls to useTeamsQuery() and useMembersQuery() from useQueries.ts. Use the data, isLoading, and isError states from both query hooks. Display loading indicators while data is being fetched. Render the three evaluation tabs (Eval1 team checkboxes, Eval2 individual checkboxes, Eval3 summary) using backend-sourced team and member data. Preserve all existing functionality: search filtering on each tab, live counters for selected teams and individuals, sessionStorage persistence of selectedTeams and selectedIndividuals, and tab switching. Maintain the existing glassmorphism styling, tab navigation, and checkbox interactions."
+        }
+      ]
+    }
+  ]
+}

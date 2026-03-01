@@ -1,0 +1,138 @@
+{
+  "kind": "build_request",
+  "title": "Generate Motoko backend and stitch with existing Admin Portal frontend",
+  "projectName": "Admin Portal",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-9",
+      "text": "Implement a Motoko backend actor in backend/main.mo that stores and serves the 50-member dataset. The actor must expose the following query/update functions: (1) getMembers() → returns an array of all 50 members, each with fields: id (Text), name (Text), role (Text), status (Text), avatarInitial (Text); (2) getTeams() → returns an array of 13 teams, each with a teamId (Text), teamName (Text), and an array of 4 member records (last team may have fewer); (3) login(username: Text, password: Text) → returns a variant { ok: Text; err: Text } where ok carries the username on success, and err carries an error message on failure. Hardcoded valid credentials: SAUVIK_DEB/sauvik@ceo, POOJA_S/pooja@bde, THIPSHIGA_S/thipshi@coo, PRAJWAL_N/prajwal@ca. Member and team data must be deterministically seeded (same order every call), matching the 50-member / 13-team structure already defined in frontend/src/data/members.ts.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "generate backend for this frontend file and stich them together please"
+        ]
+      },
+      "acceptanceCriteria": [
+        "getMembers() returns exactly 50 member records with id, name, role, status, and avatarInitial fields.",
+        "getTeams() returns exactly 13 teams; the first 12 have 4 members each and the 13th has 2 members.",
+        "login('SAUVIK_DEB', 'sauvik@ceo') returns ok('SAUVIK_DEB').",
+        "login('WRONG', 'WRONG') returns err('Invalid credentials').",
+        "All query functions are callable without authentication (anonymous access)."
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Update frontend/src/hooks/useQueries.ts to define React Query hooks that call the backend actor: (1) useMembersQuery() — calls actor.getMembers() and returns the member array; (2) useTeamsQuery() — calls actor.getTeams() and returns the team array; (3) useLoginMutation() — calls actor.login(username, password) and returns the result variant. These hooks must use the useActor hook from useActor.ts to obtain the actor instance.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "generate backend for this frontend file and stich them together please"
+        ]
+      },
+      "acceptanceCriteria": [
+        "useMembersQuery() fetches from the backend actor and exposes data, isLoading, and isError.",
+        "useTeamsQuery() fetches from the backend actor and exposes data, isLoading, and isError.",
+        "useLoginMutation() calls actor.login and returns success/error from the backend variant."
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "text": "Update frontend/src/pages/LoginPage.tsx to replace the hardcoded credential validation with a call to useLoginMutation(). On mutation success (ok variant), store the returned username in sessionStorage under key 'username' and navigate to /dashboard. On failure (err variant), display the error message with the existing red glow styling. The rest of the login page UI must remain unchanged.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "generate backend for this frontend file and stich them together please"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Submitting valid credentials calls the backend login function and redirects to /dashboard.",
+        "Submitting invalid credentials shows a red glow error message returned from the backend.",
+        "Username is stored in sessionStorage on successful login."
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "text": "Update frontend/src/pages/DashboardPage.tsx to replace the locally imported member data from frontend/src/data/members.ts with data fetched via useMembersQuery(). Show a loading state while data is being fetched. Stat card counts (Total, Active, Offline, Not Started) and the member mini-card grid must all be computed from the backend-sourced member array. All existing UI (greeting, stat cards, member grid, offline banner) must remain visually unchanged.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "generate backend for this frontend file and stich them together please"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Dashboard fetches members from the backend actor via useMembersQuery().",
+        "Stat counts reflect the backend data.",
+        "A loading indicator is shown while data loads.",
+        "The existing UI layout and styling are preserved."
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "text": "Update frontend/src/pages/TeamsPage.tsx to replace locally imported team and member data with data fetched via useTeamsQuery() and useMembersQuery(). The charts, search, Git button toggle states, team cards (TeamCard component), and member modal (MemberModal component) must all continue to work using the backend-sourced data. All existing UI and interaction patterns must remain visually and functionally unchanged.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "generate backend for this frontend file and stich them together please"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Teams page fetches team and member data from the backend actor.",
+        "Donut and bar charts render using backend-sourced member status counts.",
+        "TeamCard and MemberModal display backend-sourced data.",
+        "Search, Git button toggling, and modal opening all function correctly with live data."
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "text": "Update frontend/src/pages/EvaluationPage.tsx to replace locally imported team and member data with data fetched via useTeamsQuery() and useMembersQuery(). The three evaluation tabs (Eval1 team checkboxes, Eval2 individual checkboxes, Eval3 summary), search filtering, live counters, and sessionStorage persistence of selections must all continue to function using backend-sourced data. All existing UI and interaction patterns must remain visually and functionally unchanged.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "generate backend for this frontend file and stich them together please"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Evaluation page fetches teams and members from the backend actor.",
+        "Eval1, Eval2, and Eval3 tabs render and function correctly with backend-sourced data.",
+        "Selected team IDs are persisted to sessionStorage under 'selectedTeams'.",
+        "Selected member IDs are persisted to sessionStorage under 'selectedIndividuals'.",
+        "Search and live counters work correctly."
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not change any existing frontend UI layout, styling, or interaction patterns — only replace local data sources with backend-sourced data.",
+    "Do not modify files listed in frontend.immutablePaths.",
+    "All backend logic must reside in backend/main.mo as a single actor.",
+    "Member and team data on the backend must be deterministic and match the structure in frontend/src/data/members.ts."
+  ],
+  "nonGoals": [
+    "Adding new UI pages or redesigning existing pages.",
+    "Implementing server-side session management beyond the login query function.",
+    "Adding real-time features or WebSocket connections.",
+    "Changing the authentication flow beyond swapping hardcoded validation for a backend call."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

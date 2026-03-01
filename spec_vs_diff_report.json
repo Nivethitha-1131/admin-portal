@@ -1,0 +1,52 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-03-01T08:37:36.316Z",
+  "summary": "The diff shows only two modified files: backend/main.mo (partially visible, showing the Motoko actor with member data and types) and project_state.json (a metadata file). The frontend files required by REQ-10 through REQ-14 are entirely absent from the diff. Only partial evidence of REQ-9 implementation is visible in the truncated backend/main.mo.",
+  "missing_requirements": [
+    {
+      "id": "REQ-10",
+      "requirement": "Update frontend/src/hooks/useQueries.ts to define React Query hooks (useMembersQuery, useTeamsQuery, useLoginMutation) that call the backend actor via useActor.",
+      "reason": "No changes to frontend/src/hooks/useQueries.ts appear in the diff.",
+      "evidence": []
+    },
+    {
+      "id": "REQ-11",
+      "requirement": "Update frontend/src/pages/LoginPage.tsx to replace hardcoded credential validation with useLoginMutation(), store username in sessionStorage on success, and display backend error messages on failure.",
+      "reason": "No changes to frontend/src/pages/LoginPage.tsx appear in the diff.",
+      "evidence": []
+    },
+    {
+      "id": "REQ-12",
+      "requirement": "Update frontend/src/pages/DashboardPage.tsx to replace locally imported member data with data fetched via useMembersQuery(), including loading state and backend-sourced stat counts.",
+      "reason": "No changes to frontend/src/pages/DashboardPage.tsx appear in the diff.",
+      "evidence": []
+    },
+    {
+      "id": "REQ-13",
+      "requirement": "Update frontend/src/pages/TeamsPage.tsx to replace locally imported team and member data with data fetched via useTeamsQuery() and useMembersQuery().",
+      "reason": "No changes to frontend/src/pages/TeamsPage.tsx appear in the diff.",
+      "evidence": []
+    },
+    {
+      "id": "REQ-14",
+      "requirement": "Update frontend/src/pages/EvaluationPage.tsx to replace locally imported team and member data with data fetched via useTeamsQuery() and useMembersQuery(), with sessionStorage persistence of selections.",
+      "reason": "No changes to frontend/src/pages/EvaluationPage.tsx appear in the diff.",
+      "evidence": []
+    },
+    {
+      "id": "REQ-9",
+      "requirement": "getTeams() must return exactly 13 teams (first 12 with 4 members each, 13th with 2 members); login function with 4 hardcoded credentials must be implemented; all 50 members must be present.",
+      "reason": "The diff of backend/main.mo is truncated and only shows partial member definitions (approximately 23 members visible). The getTeams() function, the login() function, and the complete 50-member array cannot be confirmed from the truncated content.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    }
+  ],
+  "hallucinated_features": [],
+  "confidence": 0.8,
+  "changed_files": [
+    "backend/main.mo",
+    "project_state.json"
+  ]
+}
